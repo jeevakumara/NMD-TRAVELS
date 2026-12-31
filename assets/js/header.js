@@ -71,7 +71,7 @@ class NMDHeader extends HTMLElement {
                                 <a href="/about-us" class="nav-link">About Us</a>
                             </li>
                             <li class="nav-item dropdown">
-                                <a href="/services" class="nav-link dropdown-toggle" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <a href="/services" class="nav-link dropdown-toggle" id="servicesDropdown" role="button" aria-expanded="false">
                                     Services
                                     <svg class="dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M1 1l4 4 4-4"/>
@@ -122,24 +122,42 @@ class NMDHeader extends HTMLElement {
         // 1. Mobile Menu Logic
         const toggleBtn = this.querySelector('.mobile-toggle');
         const nav = this.querySelector('.site-nav');
+        const dropdownParent = this.querySelector('.nav-item.dropdown');
+        const servicesDropdown = this.querySelector('#servicesDropdown');
+
         toggleBtn.addEventListener('click', () => {
             toggleBtn.classList.toggle('active');
             nav.classList.toggle('nav-active');
+            if (!nav.classList.contains('nav-active') && dropdownParent) {
+                dropdownParent.classList.remove('show');
+                if (servicesDropdown) servicesDropdown.setAttribute('aria-expanded', 'false');
+            }
         });
 
-        // 2. Dropdown Mobile/Click Toggle Logic
-        const servicesDropdown = this.querySelector('#servicesDropdown');
-        const dropdownParent = this.querySelector('.nav-item.dropdown');
+        // 2. Dropdown Mobile/Click Toggle Logic (works cleanly without Bootstrap Popper interference)
         if (servicesDropdown && dropdownParent) {
             servicesDropdown.addEventListener('click', (e) => {
                 if (window.innerWidth <= 992) {
                     e.preventDefault();
+                    e.stopPropagation();
                     dropdownParent.classList.toggle('show');
                     const isExpanded = dropdownParent.classList.contains('show');
-                    servicesDropdown.setAttribute('aria-expanded', isExpanded);
+                    servicesDropdown.setAttribute('aria-expanded', String(isExpanded));
                 }
             });
         }
+
+        // Close mobile drawer when navigating via any dropdown item
+        this.querySelectorAll('.dropdown-item').forEach(item => {
+            item.addEventListener('click', () => {
+                if (window.innerWidth <= 992) {
+                    toggleBtn.classList.remove('active');
+                    nav.classList.remove('nav-active');
+                    if (dropdownParent) dropdownParent.classList.remove('show');
+                    if (servicesDropdown) servicesDropdown.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
 
 
 

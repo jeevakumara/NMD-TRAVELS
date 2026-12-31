@@ -84,6 +84,7 @@ class NMDHeader extends HTMLElement {
                                     <li><a class="dropdown-item" href="/services/chennai-airport-taxi">Chennai Airport Taxi</a></li>
                                     <li><a class="dropdown-item" href="/services/outstation-taxi">Outstation Cab Service</a></li>
                                     <li><a class="dropdown-item" href="/services/corporate-travel">Corporate Travel</a></li>
+                                    <li><a class="dropdown-item" href="/services/mini-bus-rental">Mini Bus Rental</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item">

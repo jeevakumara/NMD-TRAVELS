@@ -18,6 +18,7 @@
       { "source": "/services/mini-bus-rental", "destination": "/mini-bus-rental-services.html" },
       { "source": "/services/luxury-car-rental", "destination": "/luxury-car-rental-services.html" },
       { "source": "/services/one-way-cab", "destination": "/one-way-cab-services.html" },
+      { "source": "/services/round-trip-cab", "destination": "/round-trip-cab-services.html" },
       { "source": "/pricing", "destination": "/pricing.html" }
     ],
     "ignore": [

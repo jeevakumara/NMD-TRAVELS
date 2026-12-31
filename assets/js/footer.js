@@ -69,6 +69,7 @@ class NMDFooter extends HTMLElement {
                     <li><a href="/services/mini-bus-rental">Mini Bus Rental</a></li>
                     <li><a href="/services/luxury-car-rental">Luxury Car Rental</a></li>
                     <li><a href="/services/one-way-cab">One Way Cab</a></li>
+                    <li><a href="/services/round-trip-cab">Round Trip Cab</a></li>
                     <li><a href="/services/corporate-travel">Corporate Travel</a></li>
                     <li><a href="/services">Wedding Transportation</a></li>
                     <li><a href="/services">Pilgrimage Tours</a></li>

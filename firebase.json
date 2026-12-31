@@ -12,6 +12,7 @@
       { "source": "/faqs", "destination": "/faqs.html" },
       { "source": "/services/tempo-traveller", "destination": "/tempo-traveller.html" },
       { "source": "/services/chennai-airport-taxi", "destination": "/airport-taxi-services.html" },
+      { "source": "/services/outstation-taxi", "destination": "/outstation-taxi-services.html" },
       { "source": "/pricing", "destination": "/pricing.html" }
     ],
     "ignore": [

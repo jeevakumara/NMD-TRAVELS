@@ -66,7 +66,7 @@ class NMDFooter extends HTMLElement {
                     <li><a href="/services">Airport Pickup &amp; Drop</a></li>
                     <li><a href="/services">Outstation Cab Services</a></li>
                     <li><a href="/services/tempo-traveller">Tempo Traveller Rental</a></li>
-                    <li><a href="/services">Corporate Travel</a></li>
+                    <li><a href="/services/corporate-travel">Corporate Travel</a></li>
                     <li><a href="/services">Wedding Transportation</a></li>
                     <li><a href="/services">Pilgrimage Tours</a></li>
                     <li><a href="/services">School &amp; College Tours</a></li>

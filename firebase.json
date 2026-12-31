@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "nmd-travels",
     "public": ".",
     "cleanUrls": true,
     "trailingSlash": false,

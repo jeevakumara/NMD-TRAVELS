@@ -266,32 +266,39 @@ body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     list-style: none;
     margin: 0;
     padding: 0;
-    gap: 1.15rem;
+    gap: 0.35rem;
 }
 
 @media (min-width: 1200px) {
     .navbar-nav {
-        gap: 1.6rem;
+        gap: 0.75rem;
     }
 }
 
 .nav-item {
+    position: relative;
     display: inline-flex;
     align-items: center;
     list-style: none;
     margin: 0;
     padding: 0;
 }
+
 .site-nav .nav-link,
 .navbar-nav .nav-link,
 .nav-link {
     position: relative;
-    color: var(--navy) !important;
-    font-weight: 700;
-    font-size: 15px;
-    padding: 8px 0;
+    color: #0a192f !important;
+    font-weight: 600;
+    font-size: 0.96rem;
+    letter-spacing: 0.3px;
+    padding: 0.5rem 1.05rem;
     text-decoration: none;
     transition: color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
 }
 
 .site-nav .nav-link::after,
@@ -299,26 +306,27 @@ body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
 .nav-link::after {
     content: '';
     position: absolute;
-    bottom: 0;
-    left: 0;
+    bottom: 2px;
+    left: 1.05rem;
+    right: 1.05rem;
     width: 0;
     height: 2px;
-    background: var(--royal-gold);
+    background: #d4af37;
     border-radius: 2px;
-    transition: width 0.4s var(--apple-ease);
+    transition: width 0.3s var(--apple-ease);
 }
 
 .site-nav .nav-link:hover,
 .navbar-nav .nav-link:hover,
 .nav-link:hover {
-    color: var(--royal-gold) !important;
+    color: #d4af37 !important;
 }
 
 .site-nav .nav-link.active,
 .navbar-nav .nav-link.active,
 .nav-link.active {
-    color: #A07218 !important;
-    font-weight: 800;
+    color: #d4af37 !important;
+    font-weight: 700;
 }
 
 .site-nav .nav-link:hover::after,
@@ -327,7 +335,97 @@ body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
 .navbar-nav .nav-link.active::after,
 .nav-link:hover::after,
 .nav-link.active::after {
-    width: 100% !important;
+    width: calc(100% - 2.1rem) !important;
+}
+
+/* Dropdown styling */
+.dropdown-toggle::after {
+    display: none !important;
+}
+
+.dropdown-chevron {
+    transition: transform 0.3s ease;
+    margin-left: 2px;
+}
+
+.nav-item.dropdown:hover .dropdown-chevron,
+.nav-item.dropdown.show .dropdown-chevron {
+    transform: rotate(180deg);
+}
+
+/* --- LUXURY SERVICES DROPDOWN MENU --- */
+.nav-item.dropdown {
+    position: relative;
+}
+
+.nav-item.dropdown .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 240px;
+    background: #ffffff;
+    border: 0;
+    border-top: 3px solid #d4af37;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(10, 25, 47, 0.12);
+    padding: 0.6rem;
+    margin: 0;
+    margin-top: 10px;
+    list-style: none;
+    z-index: 1050;
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+/* Invisible bridge so mouse hover doesn't drop when moving from toggle to menu */
+.nav-item.dropdown .dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+}
+
+@media (min-width: 993px) {
+    .nav-item.dropdown:hover .dropdown-menu,
+    .nav-item.dropdown.show .dropdown-menu {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #0a192f;
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: #fffbeb;
+    color: #b58900;
+    transform: translateX(3px);
+}
+
+.dropdown-item.active {
+    background-color: #fffbeb;
+    color: #d4af37;
+    font-weight: 700;
 }
 
 /* --- ROYAL GOLD SHIMMER BUTTON --- */
@@ -335,21 +433,23 @@ body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     position: relative;
     background: var(--gold-gradient);
     color: var(--navy-dark);
-    padding: 12px 28px;
+    padding: 11px 24px;
     border-radius: 50px;
     font-weight: 800;
-    font-size: 14px;
+    font-size: 13.5px;
     letter-spacing: 0.5px;
     text-transform: uppercase;
     overflow: hidden;
     border: none;
     text-decoration: none;
+    white-space: nowrap;
     box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
     transition: transform 0.4s var(--apple-ease), box-shadow 0.4s var(--apple-ease);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     z-index: 1;
+    flex-shrink: 0;
 }
 
 .btn-book:hover {
@@ -438,10 +538,49 @@ body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     .nav-item {
         width: 100%;
         display: flex;
-        justify-content: center;
+        flex-direction: column;
+        align-items: center;
         list-style: none;
     }
 
-    .nav-link { font-size: 18px; padding: 12px 0; width: 100%; text-align: center; }
+    .nav-link { 
+        font-size: 18px; 
+        padding: 12px 0; 
+        width: 100%; 
+        text-align: center;
+        justify-content: center;
+    }
+
+    .nav-item.dropdown {
+        width: 100%;
+    }
+
+    .nav-item.dropdown .dropdown-menu {
+        position: static;
+        width: 88%;
+        margin: 6px auto 12px;
+        box-shadow: 0 4px 15px rgba(10, 25, 47, 0.05);
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-top: 3px solid #d4af37;
+        border-radius: 10px;
+        padding: 0.5rem;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .nav-item.dropdown.show .dropdown-menu {
+        display: block;
+    }
+
+    .nav-item.dropdown .dropdown-item {
+        text-align: center;
+        padding: 10px 14px;
+        font-size: 15px;
+        border-radius: 8px;
+    }
+
     .btn-book { margin-top: 15px; width: 85%; padding: 16px 0; font-size: 16px; }
 }

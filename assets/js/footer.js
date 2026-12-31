@@ -61,6 +61,7 @@ class NMDFooter extends HTMLElement {
                 <h2 class="footer-col-heading">Our Services</h2>
                 <ul class="footer-col-list">
                     <li><a href="/services/taxi-rental-services">Taxi Service in Chennai</a></li>
+                    <li><a href="/services/chennai-airport-taxi">Chennai Airport Taxi</a></li>
                     <li><a href="/services">Airport Pickup &amp; Drop</a></li>
                     <li><a href="/services">Outstation Cab Services</a></li>
                     <li><a href="/services/tempo-traveller">Tempo Traveller Rental</a></li>
@@ -165,7 +166,7 @@ class NMDFooter extends HTMLElement {
             </div>
         </div>
     </footer>
-        \`;
+        `;
     }
 }
 

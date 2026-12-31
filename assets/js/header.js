@@ -70,17 +70,25 @@ class NMDHeader extends HTMLElement {
                             <li class="nav-item">
                                 <a href="/about-us" class="nav-link">About Us</a>
                             </li>
-                            <li class="nav-item">
-                                <a href="/services" class="nav-link">Services</a>
+                            <li class="nav-item dropdown">
+                                <a href="/services" class="nav-link dropdown-toggle" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Services
+                                    <svg class="dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 1l4 4 4-4"/>
+                                    </svg>
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                                    <li><a class="dropdown-item" href="/services">All Services</a></li>
+                                    <li><a class="dropdown-item" href="/services/taxi-rental-services">Taxi Rental Services</a></li>
+                                    <li><a class="dropdown-item" href="/services/tempo-traveller">Tempo Traveller Rental</a></li>
+                                    <li><a class="dropdown-item" href="/services/chennai-airport-taxi">Chennai Airport Taxi</a></li>
+                                </ul>
                             </li>
                             <li class="nav-item">
                                 <a href="/vehicles" class="nav-link">Our Vehicles</a>
                             </li>
                             <li class="nav-item">
-                                <a href="/services/tempo-traveller" class="nav-link">Tempo Travellers</a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="/services/taxi-rental-services" class="nav-link">Taxi Services</a>
+                                <a href="/pricing" class="nav-link">Pricing</a>
                             </li>
                             <li class="nav-item">
                                 <a href="/contact-us" class="nav-link">Contact</a>
@@ -98,10 +106,15 @@ class NMDHeader extends HTMLElement {
         // Highlight active link based on current path
         const normalizePath = (p) => (p || '').replace(/\/$/, '').replace(/\.html$/, '') || '/';
         const currentPath = normalizePath(window.location.pathname);
-        this.querySelectorAll('.nav-link').forEach(link => {
+        this.querySelectorAll('.nav-link, .dropdown-item').forEach(link => {
             const href = normalizePath(link.getAttribute('href'));
             if (href === currentPath) {
                 link.classList.add('active');
+                const parentDropdown = link.closest('.dropdown');
+                if (parentDropdown) {
+                    const toggle = parentDropdown.querySelector('.dropdown-toggle');
+                    if (toggle) toggle.classList.add('active');
+                }
             }
         });
 
@@ -112,6 +125,20 @@ class NMDHeader extends HTMLElement {
             toggleBtn.classList.toggle('active');
             nav.classList.toggle('nav-active');
         });
+
+        // 2. Dropdown Mobile/Click Toggle Logic
+        const servicesDropdown = this.querySelector('#servicesDropdown');
+        const dropdownParent = this.querySelector('.nav-item.dropdown');
+        if (servicesDropdown && dropdownParent) {
+            servicesDropdown.addEventListener('click', (e) => {
+                if (window.innerWidth <= 992) {
+                    e.preventDefault();
+                    dropdownParent.classList.toggle('show');
+                    const isExpanded = dropdownParent.classList.contains('show');
+                    servicesDropdown.setAttribute('aria-expanded', isExpanded);
+                }
+            });
+        }
 
 
 

@@ -10,7 +10,9 @@
       { "source": "/vehicles", "destination": "/vehicles.html" },
       { "source": "/contact-us", "destination": "/contact.html" },
       { "source": "/faqs", "destination": "/faqs.html" },
-      { "source": "/services/tempo-traveller", "destination": "/tempo-traveller.html" }
+      { "source": "/services/tempo-traveller", "destination": "/tempo-traveller.html" },
+      { "source": "/services/chennai-airport-taxi", "destination": "/airport-taxi-services.html" },
+      { "source": "/pricing", "destination": "/pricing.html" }
     ],
     "ignore": [
       "firebase.json",

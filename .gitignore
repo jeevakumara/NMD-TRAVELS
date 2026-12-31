@@ -4,3 +4,5 @@ dist/
 .env
 # Firebase
 .firebase/
+
+firebase-debug.log
